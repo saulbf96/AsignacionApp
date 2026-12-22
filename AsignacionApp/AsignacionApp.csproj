@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <!-- Si el equipo no tiene .NET 9 pero sí uno mayor (.NET 10), lo usa. Con .NET 9 instalado, usa .NET 9 -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>
