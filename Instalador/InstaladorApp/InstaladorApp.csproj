@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Instalador de AsignacionApp en un solo .exe (sin .NET incluido). Se usa en lugar de Inno Setup porque
+       Smart App Control bloquea el .exe de Inno. Se genera con ..\SinNet\Generar_Instalador.ps1 -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RollForward>Major</RollForward>
+    <AssemblyName>Instalar_AsignacionApp</AssemblyName>
+    <RootNamespace>InstaladorApp</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Asignación Inbursa</Product>
+    <Company>Asignación Inbursa</Company>
+    <AssemblyTitle>Instalador de Asignación Inbursa</AssemblyTitle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- La app publicada (sin .NET) comprimida; la genera Generar_Instalador.ps1 -->
+    <EmbeddedResource Include="paquete\app.zip" LogicalName="app.zip" />
+  </ItemGroup>
+
+</Project>
